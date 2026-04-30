@@ -1,0 +1,4 @@
+node_modules/
+.env
+solid-front/node_modules/
+solid-front/.env
