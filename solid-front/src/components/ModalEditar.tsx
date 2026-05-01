@@ -38,6 +38,7 @@ export default function ModalEditar(props: Props) {
     setError('');
 
     if (!nombre()) return setError('Nombre requerido');
+    if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/.test(nombre())) return setError('El nombre solo puede contener letras');
     if (!email()) return setError('Email requerido');
     if (password() && password().length < 6) return setError('Mínimo 6 caracteres');
 
@@ -76,7 +77,14 @@ export default function ModalEditar(props: Props) {
         <form onSubmit={handleSubmit}>
           <div class="form-group">
             <label>Nombre</label>
-            <input value={nombre()} onInput={e => setNombre(e.currentTarget.value)} />
+            <input
+              value={nombre()}
+              onInput={e => {
+                const soloLetras = e.currentTarget.value.replace(/[0-9]/g, '');
+                setNombre(soloLetras);
+              }}
+              placeholder="Nombre completo"
+            />
           </div>
           <div class="form-group">
             <label>Email</label>

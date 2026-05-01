@@ -21,6 +21,7 @@ export default function ModalCrear(props: Props) {
     setError('');
 
     if (!nombre()) return setError('Nombre requerido');
+    if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/.test(nombre())) return setError('El nombre solo puede contener letras');
     if (!email()) return setError('Email requerido');
     if (!/\S+@\S+\.\S+/.test(email())) return setError('Email inválido');
     if (!password()) return setError('Contraseña requerida');
